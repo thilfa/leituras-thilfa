@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Leituras do Thilfa</title>
+<meta name="claude:search" content="Estante virtual dos livros lidos pelo Thilfa. O visitante busca por título, autor, trecho, tema ou nacionalidade, navega por seções, curte e encontra onde comprar. Visual de lombadas coloridas sobre verde-limão e índigo. Também chamada de biblioteca pessoal, diário de leitura ou catálogo de livros.">
+<meta name="description" content="Os livros que o Thilfa leu: busque por título, autor, trecho, tema ou nacionalidade e descubra sua próxima leitura.">
+<meta property="og:title" content="Leituras do Thilfa">
+<meta property="og:description" content="Os livros que o Thilfa leu, para você descobrir sua próxima leitura.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="">
+<meta property="og:image" content="">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+/* Paleta e letras vêm do carrossel "Minha estante de 2026". Uma só paleta nos dois temas. */
+:root{--tinta:#1a1530;--indigo:#32256e;--limao:#c6f96c;--coral:#ff7a5c;--lilas:#ad8ff0;--sol:#f3d749;--creme:#f5ead3;--papel:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);color-scheme:light;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h2{font-size:clamp(28px,4vw,40px)}
+p{margin:0}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+.faixa{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:99px;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}
+.botao.claro{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.botao.perigo{background:#b3261e}
+.fila{display:flex;overflow-x:auto;scrollbar-width:thin}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="site">
+<style>
+#topo{background:var(--limao);padding-top:18px}
+#topo nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:500}
+#topo nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#marca{font:800 20px "Playfair Display",Georgia,serif}
+.abre{display:grid;gap:22px;padding-block:18px 26px}
+.abre h1{font-size:clamp(36px,6vw,60px);max-width:13em}
+.conta{display:flex;gap:6px 22px;align-items:baseline;flex-wrap:wrap}
+.conta b{font:700 clamp(48px,9vw,96px)/.85 "Barlow Condensed",Impact,sans-serif;color:var(--indigo);margin-right:8px;font-variant-numeric:tabular-nums}
+.conta span{font-weight:700}
+#busca{display:flex;background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--tinta);overflow:hidden}
+#busca select{border:0;background:var(--creme);padding:0 10px 0 14px;font-size:16px;font-weight:500;max-width:128px;height:56px}
+#busca input{border:0;flex:1;padding:0 14px;height:56px;font-size:17px;background:none}
+#busca :focus-visible{outline-offset:-3px}
+@media(min-width:860px){.abre{grid-template-columns:1fr 1fr;align-items:end;column-gap:48px}}
+</style>
+<header id="topo">
+  <div class="faixa">
+    <nav><a href="#" id="marca" data-ir="inicio">Leituras do Thilfa</a><a href="#" data-ir="secoes">Seções</a></nav>
+    <div class="abre">
+      <h1>Escolha sua próxima leitura na minha estante</h1>
+      <div>
+        <p class="conta"><span><b id="nLivros">61</b>livros</span><span><b id="nPaginas">20.238</b>páginas</span></p>
+      </div>
+    </div>
+    <form id="busca" role="search">
+      <select id="campo" aria-label="Buscar em">
+        <option value="tudo">Em tudo</option><option value="titulo">Título</option><option value="autor">Autor</option><option value="trecho">Trecho</option><option value="temas">Tema</option><option value="paises">País</option>
+      </select>
+      <input id="q" type="search" placeholder="Busque um livro" aria-label="Buscar livro" autocomplete="off" enterkeyhint="search">
+    </form>
+  </div>
+<style>
+#lombadas{align-items:flex-end;gap:3px;height:292px;padding-top:34px;margin-top:4px;overflow-y:hidden;scrollbar-width:none;border-bottom:14px solid var(--indigo)}
+#lombadas button{flex:none;width:var(--w);height:var(--h);background:linear-gradient(90deg,#0003,#fff3 22%,#0000 45%,#0003),var(--c);color:var(--t);border-radius:3px 3px 0 0;padding:10px 0;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .25s,opacity .25s;border-block:0 solid}
+#lombadas span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 17px/1 "Barlow Condensed",sans-serif;max-height:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.01em}
+#lombadas button:hover,#lombadas button:focus-visible{transform:translateY(-14px)}
+#lombadas .nao{opacity:.16;transform:translateY(26px)}
+#lombadas .tomba{transform-origin:100% 100%;transform:rotate(-5deg);margin-left:20px}
+</style>
+  <div id="lombadas" class="fila faixa" aria-label="Lombadas dos livros"></div>
+</header>
+
+<style>
+#blocoSecoes{background:var(--indigo);color:#fff;padding-block:40px 44px}
+#blocoSecoes p{opacity:.85;margin-top:6px}
+#secoes{gap:12px;margin-top:22px;padding-bottom:10px;scroll-snap-type:x proximity}
+#secoes button{flex:none;width:210px;height:236px;border-radius:18px;background:var(--f);color:var(--tinta);text-align:left;padding:16px;position:relative;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
+#secoes b{font:700 24px/1.05 "Playfair Display",Georgia,serif}
+#secoes small{font-size:14px;line-height:1.35;margin-top:6px}
+#secoes i{position:absolute;bottom:-22px;left:16px;display:flex}
+#secoes img{width:68px;height:100px;object-fit:cover;border-radius:3px;margin-right:-10px;box-shadow:0 4px 12px #0005;transform:rotate(var(--g))}
+#secoes [aria-pressed=true]{outline:4px solid #fff;outline-offset:-4px}
+</style>
+<section id="blocoSecoes" class="faixa">
+  <h2>Seções</h2><p>Um livro pode morar em várias delas.</p>
+  <div id="secoes" class="fila"></div>
+</section>
+
+<style>
+#acervo{padding-block:40px 64px;min-height:70vh}
+#cabeca{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+#filtros{display:flex;gap:8px;flex-wrap:wrap;margin-block:18px 22px}
+#filtros select{min-height:44px;border-radius:99px;border:2px solid var(--tinta);background:var(--papel);padding:0 12px;font-size:16px;font-weight:500;max-width:100%;flex:1 1 140px}
+#ativos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#ativos:empty{display:none}
+#ativos button{background:var(--tinta);color:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:500}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(154px,45%),1fr));gap:24px 12px;list-style:none;margin:0;padding:0}
+@media(min-width:720px){#grade{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:32px 18px}}
+#grade li{position:relative;display:flex;flex-direction:column}
+.abrir{text-align:left;display:block;width:100%}
+.palco{display:grid;place-items:center;aspect-ratio:1/1.12;background:var(--f);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.capa{width:58%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;box-shadow:0 2px 3px #0003,0 12px 22px -6px #0007;transition:transform .25s}
+.abrir:hover .capa{transform:translateY(-6px)}
+.semcapa{display:flex;flex-direction:column;justify-content:space-between;padding:10px;background:var(--c);color:var(--t);font:700 15px/1.1 "Playfair Display",serif;overflow:hidden}
+.semcapa small{font:500 12px/1.2 "DM Sans",sans-serif}
+.abrir strong{display:block;line-height:1.25;overflow-wrap:break-word}
+.abrir em{font-style:normal;font-size:15px;opacity:.78}
+.achou{font-size:14px;line-height:1.4;margin-top:6px;padding:8px 10px;background:var(--creme);border-radius:8px}
+mark{background:var(--limao);color:inherit}
+.curtir{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;font-weight:700;font-variant-numeric:tabular-nums}
+#grade .curtir{position:absolute;top:4px;right:4px;padding:0 10px;justify-content:center;color:var(--tinta)}
+.curtir svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.curtir[aria-pressed=true] svg{fill:currentColor}
+#vazio{background:var(--creme);border-radius:18px;padding:32px 22px;display:grid;gap:14px;justify-items:start}
+#mais{margin:32px auto 0;display:flex}
+#rodape{background:var(--tinta);color:var(--creme);padding-block:36px;display:grid;gap:10px;font-size:15px}
+#rodape a{color:var(--limao);min-height:44px;display:inline-flex;align-items:center}
+/* Vitrine: hospedagem estática, sem servidor. */
+.vitrine .curtir,.vitrine .soServidor{display:none!important}
+#rodape b{font:800 26px "Playfair Display",serif}
+</style>
+<main id="acervo" class="faixa">
+  <div id="cabeca"><h2 id="tituloAcervo">Todos os livros</h2><p id="quantos" aria-live="polite"></p></div>
+  <div id="filtros">
+    <select id="fPais" aria-label="Filtrar por país"></select>
+    <select id="fTema" aria-label="Filtrar por tema"></select>
+    <select id="fAno" aria-label="Filtrar por ano de leitura" hidden></select>
+    <select id="ordem" aria-label="Ordenar"><option value="leitura">Ordem de leitura</option><option value="curtidas">Mais curtidos</option><option value="titulo">Título, A a Z</option><option value="autor">Autor, A a Z</option><option value="antigos">Mais antigos</option><option value="novos">Mais recentes</option></select>
+  </div>
+  <div id="ativos"></div>
+  <ul id="grade"></ul>
+  <div id="vazio" hidden><h3>Esse ainda não está na estante</h3><p>Tente outra palavra ou limpe os filtros para ver tudo.</p><button class="botao" data-limpar="tudo">Ver todos os livros</button></div>
+  <button id="mais" class="botao claro" hidden>Mostrar mais livros</button>
+</main>
+<footer id="rodape" class="faixa">
+  <b>Troquei o scroll pela leitura.</b>
+  <p class="soServidor">As curtidas são anônimas. Este site conta visitas sem cookies de rastreamento e sem guardar seu endereço IP.</p>
+  <p class="soServidor"><a href="#" data-ir="admin">Área do administrador</a></p>
+</footer>
+</div>
+
+<style>
+dialog{border:0;padding:0;color:var(--tinta);background:var(--papel);width:min(920px,100vw);max-width:100vw;max-height:100dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#1a1530cc}
+@media(max-width:719px){dialog{margin:0;height:100dvh;width:100vw}}
+@media(min-width:720px){dialog{border-radius:22px;max-height:90dvh}}
+.fechar{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
+.fechar button{margin:12px;width:46px;height:46px;flex:none;border-radius:50%;background:var(--tinta);color:#fff;font-size:26px;line-height:1}
+#ficha .frente{background:var(--f);display:grid;place-items:center;padding:36px 20px 30px}
+#ficha .frente .capa{width:min(180px,46vw)}
+#ficha .corpo{padding:24px 20px 40px;display:grid;gap:18px;align-content:start}
+#ficha h2{font-size:clamp(28px,5vw,40px)}
+#ficha .autor{font-size:18px;margin-top:6px}
+#ficha dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
+#ficha dt{font-size:14px;opacity:.75}#ficha dd{margin:0;font-weight:700}
+#ficha blockquote{margin:0;padding:18px;background:var(--creme);border-radius:14px;font:700 19px/1.4 "Playfair Display",serif}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:4px 14px;border-radius:99px;background:var(--creme);font-weight:500;text-align:left}
+.chips .s{background:var(--lilas)}
+.parecidos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.parecidos .capa{width:100%}.parecidos .semcapa{font-size:12px}
+@media(min-width:720px){#ficha[open]{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto 1fr}#ficha .fechar{grid-column:1/3}#ficha .corpo{padding:44px 40px}#ficha .frente .capa{width:220px}}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:99px;font-weight:500;z-index:9;max-width:92vw;box-shadow:0 6px 24px #0006}
+</style>
+<dialog id="ficha"></dialog>
+<div id="admin" hidden></div>
+<div id="aviso" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
