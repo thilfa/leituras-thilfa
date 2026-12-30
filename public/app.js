@@ -12,7 +12,7 @@ const cor = (l) => (/^#[0-9a-f]{6}$/i.test(l.cor) ? l.cor : '#32256e');
 
 const app = window.Thilfa = { $, esc, plano, seguro, textoSobre, cor, demo: false, dados: null };
 let dados, vitrine = false, visiveis = 24, meus = new Set(JSON.parse(guarda.ler('curtidos') || '[]'));
-const f = { q: '', campo: 'tudo', secao: '', pais: '', tema: '', ano: '', ordem: 'leitura' };
+const f = { q: '', campo: 'tudo', secao: '', pais: '', ano: '', ordem: 'leitura' };
 
 let visitante = guarda.ler('visitante');
 const novo = !visitante;
@@ -50,7 +50,7 @@ function indexar() {
 }
 const casaBusca = (l) => { const alvo = l.ix[NOMES[f.campo] || 'tudo']; return plano(f.q).split(/\s+/).filter(Boolean).every((p) => alvo.includes(p)); };
 function filtrar() {
-  const r = dados.livros.filter((l) => (!f.secao || l.secoes.includes(f.secao)) && (!f.pais || l.paises.includes(f.pais)) && (!f.tema || l.temas.includes(f.tema)) && (!f.ano || String(l.lido) === f.ano) && casaBusca(l));
+  const r = dados.livros.filter((l) => (!f.secao || l.secoes.includes(f.secao)) && (!f.pais || l.paises.includes(f.pais)) && (!f.ano || String(l.lido) === f.ano) && casaBusca(l));
   const c = (a, b) => a.localeCompare(b, 'pt-BR');
   const o = { leitura: (a, b) => a.id - b.id, curtidas: (a, b) => b.curtidas - a.curtidas || a.id - b.id, titulo: (a, b) => c(a.titulo, b.titulo), autor: (a, b) => c(a.autor, b.autor), antigos: (a, b) => (a.ano ?? 9999) - (b.ano ?? 9999), novos: (a, b) => (b.ano ?? -1) - (a.ano ?? -1) };
   return r.sort(o[f.ordem]);
@@ -73,11 +73,11 @@ function desenhar() {
   $('#quantos').textContent = r.length === 1 ? '1 livro' : `${r.length} livros`;
   $('#grade').innerHTML = r.slice(0, visiveis).map((l) => `<li><button class="abrir" data-livro="${+l.id}"><span class="palco" style="--f:${fundo(l.id)}">${capa(l)}</span><strong>${esc(l.titulo)}</strong><em>${esc(l.autor)}</em></button>${curtir(l)}${achado(l)}</li>`).join('');
   $('#vazio').hidden = r.length > 0; $('#mais').hidden = r.length <= visiveis;
-  const at = [['q', f.q && `“${f.q}”`], ['secao', s?.nome], ['pais', f.pais], ['tema', f.tema], ['ano', f.ano && `Lidos em ${f.ano}`]].filter((x) => x[1]);
+  const at = [['q', f.q && `“${f.q}”`], ['secao', s?.nome], ['pais', f.pais], ['ano', f.ano && `Lidos em ${f.ano}`]].filter((x) => x[1]);
   $('#ativos').innerHTML = at.map(([k, v]) => `<button data-limpar="${k}" aria-label="Remover filtro ${esc(v)}">${esc(v)} ×</button>`).join('');
   document.querySelectorAll('#lombadas button').forEach((b) => b.classList.toggle('nao', !ids.has(+b.dataset.livro)));
   document.querySelectorAll('#secoes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.secao === f.secao));
-  $('#fPais').value = f.pais; $('#fTema').value = f.tema; $('#fAno').value = f.ano;
+  $('#fPais').value = f.pais; $('#fAno').value = f.ano;
   return r;
 }
 function montar() {
@@ -100,7 +100,7 @@ function montar() {
     const ks = Object.keys(n).sort((a, b) => a.localeCompare(b, 'pt-BR'));
     el.innerHTML = `<option value="">${rotulo}</option>` + ks.map((k) => `<option value="${esc(k)}">${esc(k)} (${n[k]})</option>`).join(''); return ks.length;
   };
-  opcoes($('#fPais'), 'Todos os países', (l) => l.paises); opcoes($('#fTema'), 'Todos os temas', (l) => l.temas);
+  opcoes($('#fPais'), 'Todos os países', (l) => l.paises);
   $('#fAno').hidden = opcoes($('#fAno'), 'Todos os anos', (l) => (l.lido ? [String(l.lido)] : [])) < 2;
   desenhar();
 }
@@ -118,7 +118,7 @@ function abrirLivro(l, navegar = true) {
   <div class="acoes">${loja ? `<a class="botao" href="${esc(loja)}" target="_blank" rel="noopener nofollow" data-comprar="${+l.id}">Onde comprar</a>` : ''}${curtir(l)}<button class="botao claro" data-link="${+l.id}">Copiar link</button></div>
   ${l.sinopse ? `<p>${esc(l.sinopse)}</p>` : ''}${l.trecho ? `<blockquote>${esc(l.trecho)}</blockquote>` : ''}
   <dl>${l.ano ? `<div><dt>Publicado em</dt><dd>${+l.ano}</dd></div>` : ''}${l.lido ? `<div><dt>Lido em</dt><dd>${+l.lido}</dd></div>` : ''}</dl>
-  <div><h3>Explore a partir daqui</h3><div class="chips" style="margin-top:10px">${l.secoes.map((id) => dados.secoes.find((s) => s.id === id)).filter(Boolean).map((s) => `<button class="s" data-secao="${esc(s.id)}">${esc(s.nome)}</button>`).join('')}${l.paises.map((p) => `<button data-pais="${esc(p)}">${esc(p)}</button>`).join('')}${l.temas.map((t) => `<button data-tema="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
+  <div><h3>Explore a partir daqui</h3><div class="chips" style="margin-top:10px">${l.secoes.map((id) => dados.secoes.find((s) => s.id === id)).filter(Boolean).map((s) => `<button class="s" data-secao="${esc(s.id)}">${esc(s.nome)}</button>`).join('')}${l.paises.map((p) => `<button data-pais="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>
   <div><h3>Vizinhos de estante</h3><div class="parecidos" style="margin-top:12px">${parecidos.map((x) => `<button data-livro="${+x.id}" aria-label="${esc(x.titulo)}, de ${esc(x.autor)}">${capa(x)}</button>`).join('')}</div></div></div>`;
   if (!ficha.open) ficha.showModal();
   ficha.scrollTop = 0;
@@ -140,9 +140,9 @@ async function alternarCurtida(id) {
 
 // ---------- interação ----------
 function aplicar(m, rolar) { Object.assign(f, m); visiveis = 24; desenhar(); if (rolar) $('#acervo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
-const vazio = { q: '', secao: '', pais: '', tema: '', ano: '' };
+const vazio = { q: '', secao: '', pais: '', ano: '' };
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-livro],[data-curtir],[data-secao],[data-tema],[data-pais],[data-limpar],[data-fechar],[data-link],[data-comprar],[data-ir]');
+  const b = e.target.closest('[data-livro],[data-curtir],[data-secao],[data-pais],[data-limpar],[data-fechar],[data-link],[data-comprar],[data-ir]');
   if (!b || b.closest('#admin')) return;
   const d = b.dataset;
   if (d.ir) { e.preventDefault(); if (d.ir === 'admin') { if (app.demo) location.hash = 'admin'; else location.href = '/admin'; } else if (d.ir === 'secoes') $('#blocoSecoes').scrollIntoView({ behavior: 'smooth' }); else { $('#q').value = ''; aplicar(vazio); scrollTo({ top: 0, behavior: 'smooth' }); } return; }
@@ -154,7 +154,7 @@ document.addEventListener('click', (e) => {
   else if (d.link) app.copiar(new URL(enderecoLivro(dados.livros.find((l) => l.id === +d.link)), location.href).href);
   else if (d.limpar) { if (d.limpar === 'tudo' || d.limpar === 'q') $('#q').value = ''; aplicar(d.limpar === 'tudo' ? vazio : { [d.limpar]: '' }); }
   else if (d.secao) { const mesma = f.secao === d.secao && !ficha.open; fecharLivro(); $('#q').value = ''; aplicar({ ...vazio, secao: mesma ? '' : d.secao }, true); if (!mesma) evento('secao', { valor: d.secao }); }
-  else { fecharLivro(); $('#q').value = ''; aplicar({ ...vazio, ...(d.tema ? { tema: d.tema } : { pais: d.pais }) }, true); }
+  else { fecharLivro(); $('#q').value = ''; aplicar({ ...vazio, pais: d.pais }, true); }
 });
 let esperaBusca;
 $('#q').addEventListener('input', () => {
@@ -164,9 +164,14 @@ $('#q').addEventListener('input', () => {
   esperaBusca = setTimeout(() => { if (f.q.length > 2) evento('busca', { valor: f.q, achados: filtrar().length }); }, 1500);
   const p = f.q && $('#lombadas button:not(.nao)'); if (p) $('#lombadas').scrollTo({ left: p.offsetLeft - 40, behavior: 'smooth' });
 });
-$('#campo').addEventListener('change', () => { $('#q').placeholder = { tudo: 'Busque um livro', titulo: 'Nome do livro', autor: 'Quem escreveu', trecho: 'Uma frase do livro', temas: 'Ex.: luto, magia', paises: 'Ex.: Nigéria' }[$('#campo').value]; if (dados) aplicar({ campo: $('#campo').value }); $('#q').focus(); });
-$('#busca').addEventListener('submit', (e) => { e.preventDefault(); $('#q').blur(); $('#acervo').scrollIntoView({ behavior: 'smooth' }); });
-for (const [id, k] of [['fPais', 'pais'], ['fTema', 'tema'], ['fAno', 'ano'], ['ordem', 'ordem']]) $('#' + id).addEventListener('change', (e) => dados && aplicar({ [k]: e.target.value }));
+const EXEMPLOS = { tudo: 'Ex.: Rachel Reid, luto, Nigéria', titulo: 'Ex.: Pachinko', autor: 'Ex.: Jane Austen', trecho: 'Uma frase do livro', temas: 'Ex.: guerra, magia, amizade', paises: 'Ex.: Brasil, França' };
+$('#campos').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-campo]'); if (!b) return;
+  document.querySelectorAll('#campos button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $('#q').placeholder = EXEMPLOS[b.dataset.campo]; if (dados) aplicar({ campo: b.dataset.campo }); $('#q').focus();
+});
+$('#formBusca').addEventListener('submit', (e) => { e.preventDefault(); $('#q').blur(); $('#acervo').scrollIntoView({ behavior: 'smooth' }); });
+for (const [id, k] of [['fPais', 'pais'], ['fAno', 'ano'], ['ordem', 'ordem']]) $('#' + id).addEventListener('change', (e) => dados && aplicar({ [k]: e.target.value }));
 $('#mais').addEventListener('click', () => { visiveis += 24; desenhar(); });
 
 function rota() {

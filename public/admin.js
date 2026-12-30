@@ -112,7 +112,7 @@ function editarLivro(l) {
   ${campo('lTitulo', 'Título', n.titulo, 'required maxlength="200"')}${campo('lAutor', 'Autor', n.autor, 'required maxlength="200"')}
   <div><button type="button" class="botao claro" id="buscarDados">Buscar capa e dados na internet</button><div id="achadosDados" style="margin-top:10px" aria-live="polite"></div></div>
   <div class="capaEd"><div id="verCapa">${T.capa(n)}</div><div style="display:grid;gap:12px"><label>Enviar imagem da capa<input type="file" id="lArquivo" accept="image/*"></label>${campo('lCapa', 'Ou endereço da imagem', n.capa, 'placeholder="https://"')}</div></div>
-  <div class="duas">${campo('lPaises', 'Nacionalidade do autor', n.paises.join(', '), 'list="paises"', 'Separe por vírgula')}${campo('lTemas', 'Temas', n.temas.join(', '), '', 'Separe por vírgula')}${campo('lAno', 'Ano de publicação', n.ano, 'type="number"')}${campo('lLido', 'Lido em', n.lido, 'type="number"')}</div>
+  <div class="duas">${campo('lPaises', 'Nacionalidade do autor', n.paises.join(', '), 'list="paises"', 'Separe por vírgula')}${campo('lTemas', 'Temas', n.temas.join(', '), '', 'Separe por vírgula. Não aparecem na página, mas a busca encontra')}${campo('lAno', 'Ano de publicação', n.ano, 'type="number"')}${campo('lLido', 'Lido em', n.lido, 'type="number"')}</div>
   <datalist id="paises">${[...new Set(D.livros.flatMap((x) => x.paises))].sort().map((p) => `<option value="${esc(p)}">`).join('')}</datalist>
   <fieldset><legend>Seções</legend><div class="marcas">${D.secoes.map((s) => `<label class="marca"><input type="checkbox" name="sec" value="${esc(s.id)}" ${n.secoes.includes(s.id) ? 'checked' : ''}>${esc(s.nome)}</label>`).join('')}</div></fieldset>
   <label>Sinopse<textarea id="lSinopse">${esc(n.sinopse)}</textarea></label>

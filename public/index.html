@@ -46,8 +46,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .conta b{font:700 clamp(48px,9vw,96px)/.85 "Barlow Condensed",Impact,sans-serif;color:var(--indigo);margin-right:8px;font-variant-numeric:tabular-nums}
 .conta span{font-weight:700}
 #busca{display:flex;background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--tinta);overflow:hidden}
-#busca select{border:0;background:var(--creme);padding:0 10px 0 14px;font-size:16px;font-weight:500;max-width:128px;height:56px}
 #busca input{border:0;flex:1;padding:0 14px;height:56px;font-size:17px;background:none}
+#rotuloBusca{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-bottom:10px}
+#campos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#campos button{min-height:44px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--tinta);font-weight:500}
+#campos [aria-pressed=true]{background:var(--tinta);color:#fff}
 #busca :focus-visible{outline-offset:-3px}
 @media(min-width:860px){.abre{grid-template-columns:1fr 1fr;align-items:end;column-gap:48px}}
 </style>
@@ -60,11 +63,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
         <p class="conta"><span><b id="nLivros">61</b>livros</span><span><b id="nPaginas">20.238</b>páginas</span></p>
       </div>
     </div>
-    <form id="busca" role="search">
-      <select id="campo" aria-label="Buscar em">
-        <option value="tudo">Em tudo</option><option value="titulo">Título</option><option value="autor">Autor</option><option value="trecho">Trecho</option><option value="temas">Tema</option><option value="paises">País</option>
-      </select>
-      <input id="q" type="search" placeholder="Busque um livro" aria-label="Buscar livro" autocomplete="off" enterkeyhint="search">
+    <form id="formBusca" role="search">
+      <label id="rotuloBusca" for="q">Pesquise por título, autor, tema, país, trecho ou qualquer palavra-chave</label>
+      <div id="busca">
+      <input id="q" type="search" placeholder="Ex.: Rachel Reid, luto, Nigéria" autocomplete="off" enterkeyhint="search"></div>
+      <div id="campos" role="group" aria-label="Onde pesquisar">
+        <button type="button" data-campo="tudo" aria-pressed="true">Tudo</button><button type="button" data-campo="titulo" aria-pressed="false">Título</button><button type="button" data-campo="autor" aria-pressed="false">Autor</button><button type="button" data-campo="temas" aria-pressed="false">Tema</button><button type="button" data-campo="paises" aria-pressed="false">País</button><button type="button" data-campo="trecho" aria-pressed="false">Trecho</button>
+      </div>
     </form>
   </div>
 <style>
@@ -131,7 +136,6 @@ mark{background:var(--limao);color:inherit}
   <div id="cabeca"><h2 id="tituloAcervo">Todos os livros</h2><p id="quantos" aria-live="polite"></p></div>
   <div id="filtros">
     <select id="fPais" aria-label="Filtrar por país"></select>
-    <select id="fTema" aria-label="Filtrar por tema"></select>
     <select id="fAno" aria-label="Filtrar por ano de leitura" hidden></select>
     <select id="ordem" aria-label="Ordenar"><option value="leitura">Ordem de leitura</option><option value="curtidas">Mais curtidos</option><option value="titulo">Título, A a Z</option><option value="autor">Autor, A a Z</option><option value="antigos">Mais antigos</option><option value="novos">Mais recentes</option></select>
   </div>
