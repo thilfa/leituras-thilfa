@@ -8,7 +8,7 @@ Roda no Cloudflare (Workers + banco D1). Sem framework: HTML, CSS e JavaScript.
 1. Este repositório já está pronto.
 2. Em https://dash.cloudflare.com, abra **Workers & Pages**, crie uma aplicação importando este repositório (`thilfa/leituras-thilfa`) e publique com o comando `npx wrangler deploy`. O banco é criado na primeira publicação e os 61 livros entram no primeiro acesso.
 3. Na aplicação criada, em **Settings > Variables and Secrets**, adicione um segredo chamado `ADMIN_SENHA` com uma senha longa. Sem ele, a área do administrador fica fechada.
-4. Entre em `seu-endereco/admin`.
+4. Entre em `seu-endereco/admin`. O endereço provisório é https://leituras-thilfa.thilfa.workers.dev
 5. Para usar `leiturasdothilfa.com.br`, adicione o domínio em **Settings > Domains & Routes** (ele precisa estar com o DNS no Cloudflare) e desligue o GitHub Pages nas configurações do repositório.
 
 Se o banco não for criado sozinho (o recurso é beta): `npx wrangler d1 create leituras-do-thilfa` e cole o `database_id` em `wrangler.jsonc`.
