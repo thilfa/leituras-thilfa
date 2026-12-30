@@ -180,7 +180,7 @@ function rota() {
   if (adm) {
     fecharLivro();
     if (app.abrirAdmin) app.abrirAdmin();
-    else if (!$('#sAdmin')) { const s = document.createElement('script'); s.id = 'sAdmin'; s.src = 'admin.js'; s.onload = () => app.abrirAdmin(); document.body.append(s); }
+    else if (!$('#sAdmin')) { const s = document.createElement('script'); s.id = 'sAdmin'; s.src = 'admin.js?v=2'; s.onload = () => app.abrirAdmin(); document.body.append(s); }
     return true;
   }
   const s = /^#livro-(.+)/.exec(h)?.[1] || /^\/livro\/([^/]+)/.exec(location.pathname)?.[1], l = s && dados?.livros.find((x) => x.slug === s);
